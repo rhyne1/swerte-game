@@ -1,1 +1,208 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWERTE GAME - Demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
+header{background:#073b49;padding:18px;text-align:center}
+h1{margin:0;color:#5de0c0}
+h2{color:#5de0c0}
+main{max-width:950px;margin:auto;padding:15px}
+.card{background:#1c293b;border:1px solid #34475c;border-radius:12px;padding:16px;margin:12px 0}
+input,select{width:100%;padding:12px;margin:7px 0;background:#101827;color:white;border:1px solid #50647b;border-radius:7px}
+button{padding:12px 15px;background:#087e78;color:white;border:0;border-radius:7px;margin:5px 3px;cursor:pointer}
+button.secondary{background:#34475c}
+button.danger{background:#a33b4b}
+nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+nav button{flex:1;min-width:110px}
+.hidden{display:none!important}
+.small{color:#aab9c9;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.grid button{margin:0;padding:14px 5px}
+.result{background:#102e36;padding:12px;border-radius:8px;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>🍀 SWERTE GAME</h1>
+<p>NUMBER PUZZLE DEMONSTRATION</p>
+</header>
+<main>
+<section id="login">
+<div class="card">
+<h2>LOGIN</h2>
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+<p class="small">Initial demo account: admin / 1234</p>
+</div>
+<div class="card">
+<h2>CREATE ACCOUNT</h2>
+<input id="fullname" placeholder="Full name">
+<input id="newuser" placeholder="Choose username">
+<input id="newpass" type="password" placeholder="Choose password">
+<button onclick="register()">REGISTER</button>
+</div>
+</section>
+
+<section id="app" class="hidden">
+<div class="card">
+<h2 id="welcome"></h2>
+<p>Virtual demo points: <b id="points">1000</b></p>
+<button class="secondary" onclick="logout()">LOGOUT</button>
+</div>
+<nav>
+<button onclick="page('home')">Dashboard</button>
+<button onclick="page('games')">Games</button>
+<button onclick="page('entries')">My Entries</button>
+<button onclick="page('referral')">Referral Link</button>
+<button id="adminTab" class="hidden" onclick="page('admin')">Admin</button>
+</nav>
+
+<div id="home" class="page card">
+<h2>Dashboard</h2>
+<p>Welcome to SWERTE GAME Demo.</p>
+<div id="announcement"></div>
+</div>
+
+<div id="games" class="page card hidden">
+<h2>Number Puzzle Games</h2>
+<select id="game" onchange="selectGame()">
+<option value="LASTO">LASTO - 2 digits</option>
+<option value="SWERTRES">SWERTRES - 3 digits</option>
+<option value="EZ2">EZ2 - 2 digits</option>
+<option value="4D">4D - 4 digits</option>
+<option value="PICK THREE">PICK THREE - 3 digits</option>
+</select>
+<p>Choose your number combination:</p>
+<div class="grid" id="numbers"></div>
+<p>Selected number: <b id="chosen">None</b></p>
+<input id="demoPoints" type="number" min="1" placeholder="Demo points">
+<button onclick="submitEntry()">SUBMIT DEMO ENTRY</button>
+<p class="small">Demo simulation only. No money, wagers or cash prizes.</p>
+</div>
+
+<div id="entries" class="page card hidden">
+<h2>My Entries / Game History</h2>
+<div id="entryList"></div>
+</div>
+
+<div id="referral" class="page card hidden">
+<h2>My Referral Link</h2>
+<input id="refLink" readonly>
+<button onclick="copyLink()">COPY LINK</button>
+</div>
+
+<div id="admin" class="page card hidden">
+<h2>ADMIN SETTINGS</h2>
+<h3>Announcement</h3>
+<input id="announcementInput" placeholder="Write announcement">
+<button onclick="saveAnnouncement()">SAVE ANNOUNCEMENT</button>
+<h3>Demo result</h3>
+<select id="resultGame">
+<option>LASTO</option><option>SWERTRES</option>
+<option>EZ2</option><option>4D</option>
+<option>PICK THREE</option>
+</select>
+<input id="resultNumber" placeholder="Demo result number">
+<button onclick="saveResult()">SAVE RESULT</button>
+<div id="adminResults"></div>
+<h3>Account list</h3>
+<div id="accounts"></div>
+</div>
+</section>
+</main>
+<script>
+const KEY='swerteGameDemoV1';
+let db=JSON.parse(localStorage.getItem(KEY)||'null');
+if(!db){
+db={
+users:[{username:'admin',password:'1234',name:'Administrator',role:'Admin',points:1000,code:'ADMIN'}],
+entries:[],results:[],announcement:''
+};
+save();
+}
+let current=null,selected='';
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function login(){
+let u=db.users.find(x=>x.username===username.value&&x.password===password.value);
+if(!u){alert('Incorrect username or password');return}
+current=u;openApp();
+}
+function register(){
+let u=newuser.value.trim(),p=newpass.value,n=fullname.value.trim();
+if(!u||!p||!n){alert('Complete all fields');return}
+if(db.users.some(x=>x.username===u)){alert('Username already exists');return}
+db.users.push({username:u,password:p,name:n,role:'Player',points:1000,code:'SG'+Math.random().toString(36).slice(2,8).toUpperCase()});
+save();alert('Account created. Please login.');
+newuser.value='';newpass.value='';fullname.value='';
+}
+function openApp(){
+loginSection(false);
+app.classList.remove('hidden');
+welcome.textContent='Welcome, '+current.name+' ('+current.role+')';
+points.textContent=current.points;
+adminTab.classList.toggle('hidden',current.role!=='Admin');
+refLink.value=location.href.split('?')[0]+'?ref='+current.code;
+showAnnouncement();
+}
+function loginSection(show){document.getElementById('login').classList.toggle('hidden',!show)}
+function logout(){current=null;app.classList.add('hidden');loginSection(true)}
+function page(id){
+document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+if(id==='entries')showEntries();
+if(id==='admin')showAdmin();
+if(id==='home')showAnnouncement();
+}
+function selectGame(){selected='';chosen.textContent='None';drawNumbers()}
+function drawNumbers(){
+numbers.innerHTML='';
+for(let i=0;i<=9;i++){
+let b=document.createElement('button');b.textContent=i;
+b.onclick=()=>{let max={'LASTO':2,'SWERTRES':3,'EZ2':2,'4D':4,'PICK THREE':3}[game.value];if(selected.length>=max)selected='';selected+=i;chosen.textContent=selected;};
+numbers.appendChild(b);
+}
+}
+function submitEntry(){
+let amount=Number(demoPoints.value);
+let max={'LASTO':2,'SWERTRES':3,'EZ2':2,'4D':4,'PICK THREE':3}[game.value];
+if(selected.length!==max){alert('Choose the correct number of digits');return}
+if(!Number.isInteger(amount)||amount<1||amount>current.points){alert('Invalid demo points');return}
+if(!confirm('Submit this demo entry?'))return;
+db.entries.push({username:current.username,game:game.value,number:selected,amount:amount,date:new Date().toLocaleString()});
+current.points-=amount;
+save();points.textContent=current.points;
+selected='';chosen.textContent='None';demoPoints.value='';
+alert('Demo entry submitted!');
+}
+function showEntries(){
+entryList.innerHTML='';
+db.entries.filter(x=>x.username===current.username).forEach(x=>{
+entryList.innerHTML+=`<div class="result">${x.game} | ${x.number} | ${x.amount} demo points<br><small>${x.date}</small></div>`;
+});
+if(!entryList.innerHTML)entryList.textContent='No entries yet.';
+}
+function copyLink(){
+refLink.select();document.execCommand('copy');alert('Referral link copied!');
+}
+function saveAnnouncement(){db.announcement=announcementInput.value;save();alert('Saved');showAnnouncement()}
+function showAnnouncement(){announcement.innerHTML=db.announcement?'<b>Announcement:</b> '+db.announcement:''}
+function saveResult(){
+let n=resultNumber.value.trim();if(!n){alert('Enter result');return}
+db.results.push({game:resultGame.value,number:n,date:new Date().toLocaleString()});
+save();resultNumber.value='';showAdmin();
+}
+function showAdmin(){
+accounts.innerHTML=db.users.map(x=>`<div class="result">${x.name} — ${x.username} (${x.role})</div>`).join('');
+adminResults.innerHTML=db.results.map(x=>`<div class="result">${x.game}: ${x.number} — ${x.date}</div>`).join('');
+}
+drawNumbers();
+</script>
+</body>
+</html>
+

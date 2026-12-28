@@ -64,9 +64,90 @@ function refresh(){if(!current)return;const kids=childrenOf(current.id),under=de
 function openGame(game){currentGame=game;requiredDigits=game==='Lasto'||game==='EZ2'?2:(game==='Swertres'||game==='Pick Three'?3:4);digits=[];document.getElementById('gameTitle').textContent=game.toUpperCase()+' NUMBER PUZZLE';document.getElementById('gameInstruction').textContent='Choose '+requiredDigits+' digits from 0 to 9. Practice only.';document.getElementById('practiceNotes').value='';buildSelector();updateNumbers();showPage('gamePage')}
 function buildSelector(){const slots=document.getElementById('slots');slots.innerHTML='';for(let i=0;i<requiredDigits;i++){const s=document.createElement('div');s.className='slot';s.id='slot'+i;s.innerHTML='<p>DIGIT '+(i+1)+'</p><div class="digit" id="digit'+i+'">_</div>';slots.appendChild(s)}const grid=document.getElementById('numberGrid');grid.innerHTML='';for(let i=0;i<=9;i++){const b=document.createElement('button');b.textContent=i;b.onclick=()=>chooseDigit(i);grid.appendChild(b)}}
 function chooseDigit(n){if(digits.length<requiredDigits)digits.push(String(n));else digits=[String(n)];updateNumbers()}function updateNumbers(){for(let i=0;i<requiredDigits;i++){document.getElementById('digit'+i).textContent=digits[i]??'_';document.getElementById('slot'+i).classList.toggle('active',i===digits.length&&digits.length<requiredDigits)}const value=digits.length?digits.join(''):'--';document.getElementById('selectedNumber').textContent=value;document.getElementById('entryNumber').value=digits.length?digits.join(''):'';document.getElementById('numberMessage').textContent=digits.length+'/'+requiredDigits+' digits selected'}function clearNumbers(){digits=[];updateNumbers()}
-function submitDemo(){if(digits.length!==requiredDigits){alert('Select '+requiredDigits+' digits first.');return}const notes=document.getElementById('practiceNotes').value.trim();db.entries.unshift({userId:current.id,game:currentGame,number:digits.join(''),notes,date:new Date().toLocaleString()});save();digits=[];document.getElementById('practiceNotes').value='';updateNumbers();refresh();alert('Practice entry saved.')}
+
+function addPracticeNumber(){
+if(digits.length!==requiredDigits){
+alert('Select '+requiredDigits+' digits first.');
+return;
+}
+pendingEntries.push({
+game:currentGame,
+number:digits.join(''),
+notes:document.getElementById('practiceNotes').value.trim()
+});
+digits=[];
+document.getElementById('practiceNotes').value='';
+updateNumbers();
+renderPendingList();
+alert('Number added to your list.');
+}
+
+function renderPendingList(){
+const box=document.getElementById('pendingList');
+if(!box)return;
+box.innerHTML='';
+if(pendingEntries.length===0){
+box.textContent='Wala pang napiling numero.';
+return;
+}
+pendingEntries.forEach((item,index)=>{
+const div=document.createElement('div');
+div.className='pending-item';
+const label=document.createElement('span');
+label.textContent=item.game+' - '+item.number;
+const remove=document.createElement('button');
+remove.textContent='REMOVE';
+remove.onclick=()=>removePracticeNumber(index);
+div.appendChild(label);
+div.appendChild(remove);
+box.appendChild(div);
+});
+}
+
+function removePracticeNumber(index){
+pendingEntries.splice(index,1);
+renderPendingList();
+}
+
+function saveAllPractice(){
+if(pendingEntries.length===0){
+alert('Walang number na ise-save.');
+return;
+}
+pendingEntries.forEach(item=>{
+db.entries.unshift({
+userId:current.id,
+game:item.game,
+number:item.number,
+notes:item.notes,
+date:new Date().toLocaleString()
+});
+});
+save();
+pendingEntries=[];
+renderPendingList();
+refresh();
+alert('All practice entries saved.');
+}
+
 function addResult(){if(!current||current.role!=='Admin'){alert('Admin only.');return}const game=document.getElementById('gameName').value,number=document.getElementById('winningNumber').value.trim(),date=document.getElementById('drawDate').value,lengths={'Lasto':2,'EZ2':2,'Swertres':3,'Pick Three':3,'4D':4};if(!/^[0-9]+$/.test(number)||number.length!==lengths[game]||!date){alert('Enter a valid result number and date.');return}db.results.unshift({game,number,date,postedBy:current.id});save();document.getElementById('winningNumber').value='';refresh();alert('Demo result posted.')}
 initialize();
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  

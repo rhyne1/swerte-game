@@ -46,7 +46,7 @@
 <section id="profile" class="page"><h2>My Profile</h2><div class="card"><p>Name: <b id="profileName"></b></p><p>Username: <b id="profileUsername"></b></p><p>Role: <b id="profileRole"></b></p><p>Referral code: <b id="profileCode"></b></p><p>Account status: <span class="pill">Active</span></p></div></section>
 </main></div></div>
 <script>
-const KEY='swerteDemoReferralV2';const ROLE_ORDER=['Admin','General Coordinator','Coordinator','Agent','Player'];let db=loadDB(),current=null,currentGame='',digits=[],requiredDigits=0;
+const KEY='swerteDemoReferralV2';const ROLE_ORDER=['Admin','General Coordinator','Coordinator','Agent','Player'];let db=loadDB(),current=null,currentGame='',digits=[],requiredDigits=0,pendingEntries=[];
 function loadDB(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.users))return d}catch(e){}return{users:[],entries:[],results:[]}}
 function save(){localStorage.setItem(KEY,JSON.stringify(db))}function hashPassword(p){let h=2166136261;for(let i=0;i<p.length;i++){h^=p.charCodeAt(i);h=Math.imul(h,16777619)}return'demo-'+(h>>>0).toString(16)}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function makeCode(){return'SG'+Math.random().toString(36).slice(2,8).toUpperCase()}function findByCode(code){return db.users.find(u=>u.referralCode===String(code||'').trim().toUpperCase()&&u.active)}

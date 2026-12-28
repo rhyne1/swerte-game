@@ -33,7 +33,14 @@
 <div class="card"><h3>🎯 LASTO</h3><p>Arrange 2 digits</p><button class="full" onclick="openGame('Lasto')">OPEN LASTO</button></div><div class="card"><h3>🍀 SWERTRES</h3><p>Arrange 3 digits</p><button class="full" onclick="openGame('Swertres')">OPEN SWERTRES</button></div><div class="card"><h3>🔢 4D</h3><p>Arrange 4 digits</p><button class="full" onclick="openGame('4D')">OPEN 4D</button></div><div class="card"><h3>🎲 EZ2</h3><p>Arrange 2 digits</p><button class="full" onclick="openGame('EZ2')">OPEN EZ2</button></div><div class="card"><h3>🎰 PICK THREE</h3><p>Arrange 3 digits</p><button class="full" onclick="openGame('Pick Three')">OPEN PICK THREE</button></div></div></section>
 <section id="gamePage" class="page"><h2 id="gameTitle">NUMBER PUZZLE</h2><button class="secondary" onclick="showPage('games')">⬅ BACK</button><div class="card"><h3>NUMBER SELECTOR</h3><p class="small" id="gameInstruction"></p><div class="slots" id="slots"></div><p id="numberMessage" class="small"></p><div class="number-grid" id="numberGrid"></div><button class="full secondary" onclick="clearNumbers()">CLEAR NUMBER</button><div class="value" id="selectedNumber">--</div>
 <div class="entry-fields"><label>Selected Number<input id="entryNumber" readonly placeholder="Your number"></label><label>Practice Notes<input id="practiceNotes" maxlength="60" placeholder="Optional note"></label></div>
-<button class="full" onclick="submitDemo()">SAVE PRACTICE ENTRY</button></div></section>
+<button class="full secondary" onclick="addPracticeNumber()">+ ADD NUMBER</button>
+
+<div class="card">
+<h3>My Number List</h3>
+<div id="pendingList">Wala pang napiling numero.</div>
+</div>
+
+<button class="full" onclick="saveAllPractice()">SAVE ALL ENTRIES</button>
 <section id="myentries" class="page"><h2>My Practice Entries</h2><div class="card"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Game</th><th>Number</th><th>Practice Notes</th></tr></thead><tbody id="entryTable"></tbody></table></div></div></section>
 <section id="results" class="page"><h2>Demo Results</h2><div class="card" id="postResultCard"><h3>Post Demo Result</h3><select id="gameName"><option>Lasto</option><option>Swertres</option><option>4D</option><option>EZ2</option><option>Pick Three</option></select><input id="winningNumber" placeholder="Result number" inputmode="numeric"><input id="drawDate" type="date"><button onclick="addResult()">POST DEMO RESULT</button><p class="small">Only Admin can post results.</p></div><div class="card"><h3>Latest Results</h3><div id="latestResults">No results yet.</div></div></section>
 <section id="profile" class="page"><h2>My Profile</h2><div class="card"><p>Name: <b id="profileName"></b></p><p>Username: <b id="profileUsername"></b></p><p>Role: <b id="profileRole"></b></p><p>Referral code: <b id="profileCode"></b></p><p>Account status: <span class="pill">Active</span></p></div></section>

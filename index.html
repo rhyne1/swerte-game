@@ -740,7 +740,33 @@ document.getElementById('playerCount').textContent=
 under.filter(u=>u.role=='Player'&&u.active).length;
 
 document.getElementById('entryCount').textContent=ownEntries.length;
-document.getElementById('referralCount').textContent=kids.length;document.getElementById('myAccounts').innerHTML=kids.map(u=>`
+document.getElementById('referralCount').textContent=kids.length;
+
+const refBox=document.getElementById('referralLinks');
+
+if(refBox){
+let roles=[];
+
+if(current.role==='Admin'){
+roles=['General Coordinator','Coordinator','Agent','Player'];
+}else if(current.role==='General Coordinator'){
+roles=['Coordinator','Agent','Player'];
+}else if(current.role==='Coordinator'){
+roles=['Agent','Player'];
+}else if(current.role==='Agent'){
+roles=['Player'];
+}
+
+refBox.innerHTML=roles.map(role=>`
+<div class="account-item">
+<strong>${role}</strong>
+<p><input type="text" readonly value="${makeReferralURL(role)}" style="width:100%"></p>
+<button onclick="copyReferral('${role}')">Copy ${role} Link</button>
+</div>
+`).join('');
+}
+
+document.getElementById('myAccounts').innerHTML=kids.map(u=>`
 <div class="account-item">
 <strong>${u.name}</strong>
 <p>Username: ${u.username}</p>

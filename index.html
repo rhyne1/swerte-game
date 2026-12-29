@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tl">
 <head>
@@ -135,7 +136,6 @@ header h2{font-size:17px}
 
 <section id="accounts" class="page">
 <h2 id="accountsTitle">My Accounts</h2>
-
 <div class="card">
 <h3 id="createTitle">Create Account</h3>
 <input id="newName" placeholder="Full Name">
@@ -179,7 +179,6 @@ header h2{font-size:17px}
 <p class="small">Bawat link ay para lamang sa nakatalagang role.</p>
 <div id="referralLinks"></div>
 </div>
-
 <div class="card">
 <h3>My Referral Information</h3>
 <p>Name: <b id="refOwnerName"></b></p>
@@ -187,7 +186,6 @@ header h2{font-size:17px}
 <p>Referral Code: <b id="myReferralCode"></b></p>
 <p>Direct Referrals: <b id="myReferralCount">0</b></p>
 </div>
-
 <div class="card">
 <h3>My Direct Referral Accounts</h3>
 <div class="table-wrap">
@@ -243,12 +241,10 @@ header h2{font-size:17px}
 <div class="number-grid" id="numberGrid"></div>
 <button class="full secondary" onclick="clearNumbers()">CLEAR NUMBER</button>
 <div class="value" id="selectedNumber">--</div>
-<div>
 <label>Selected Number</label>
 <input id="entryNumber" readonly placeholder="Your number">
 <label>Practice Notes</label>
 <input id="practiceNotes" maxlength="60" placeholder="Optional note">
-</div>
 <button class="full secondary" onclick="addPracticeNumber()">+ ADD NUMBER</button>
 <div class="card">
 <h3>My Number List</h3>
@@ -367,30 +363,16 @@ return'SG'+Math.random().toString(36).slice(2,8).toUpperCase();
 }
 
 function allowedReferralRoles(role){
-if(role==='Admin'){
-return[
-'General Coordinator',
-'Coordinator',
-'Agent',
-'Player'
+if(role==='Admin')return[
+'General Coordinator','Coordinator','Agent','Player'
 ];
-}
-if(role==='General Coordinator'){
-return[
-'Coordinator',
-'Agent',
-'Player'
+if(role==='General Coordinator')return[
+'Coordinator','Agent','Player'
 ];
-}
-if(role==='Coordinator'){
-return[
-'Agent',
-'Player'
+if(role==='Coordinator')return[
+'Agent','Player'
 ];
-}
-if(role==='Agent'){
-return['Player'];
-}
+if(role==='Agent')return['Player'];
 return[];
 }
 
@@ -410,7 +392,6 @@ u.referralCode===String(code||'').trim().toUpperCase()
 }
 
 function initialize(){
-
 if(!db.users.length){
 db.users.push({
 id:'admin-root',
@@ -430,28 +411,20 @@ const params=new URLSearchParams(location.search);
 const code=params.get('ref');
 const join=params.get('join');
 
-if(code){
-document.getElementById('regCode').value=code;
-}
+if(code)document.getElementById('regCode').value=code;
 
-if(join){
 document.getElementById('regRoleInfo').textContent=
-'Registration for: '+join;
-}else{
-document.getElementById('regRoleInfo').textContent=
-'Player Registration';
-}
+join?'Registration for: '+join:'Player Registration';
 }
 
 function loginUser(){
-
 const u=document.getElementById('username').value.trim().toLowerCase();
 const p=hashPassword(document.getElementById('password').value);
 
 const found=db.users.find(x=>
-x.username.toLowerCase()===u
-&&x.passwordHash===p
-&&x.active===true
+x.username.toLowerCase()===u&&
+x.passwordHash===p&&
+x.active===true
 );
 
 if(!found){
@@ -461,7 +434,6 @@ return;
 }
 
 current=found;
-
 document.getElementById('login').style.display='none';
 document.getElementById('register').style.display='none';
 document.getElementById('app').style.display='block';
@@ -502,22 +474,18 @@ return out;
 }
 
 function setupRole(){
-
 document.getElementById('headerUser').textContent=
 current.name+' · '+current.role;
 
 document.getElementById('dashboardTitle').textContent=
 current.role+' Dashboard';
 
-document.getElementById('accountsTitle').textContent=
-'My Accounts';
+document.getElementById('accountsTitle').textContent='My Accounts';
 
 document.getElementById('createTitle').textContent=
-allowedRoles().length?
-'Create '+allowedRoles()[0]:'Account Management';
+allowedRoles().length?'Create '+allowedRoles()[0]:'Account Management';
 
 const sel=document.getElementById('newRole');
-
 sel.innerHTML=allowedRoles().map(r=>
 `<option value="${esc(r)}">${esc(r)}</option>`
 ).join('');
@@ -554,7 +522,6 @@ refresh();
 }
 
 function addAccount(){
-
 const roles=allowedRoles();
 if(!roles.length)return;
 
@@ -567,20 +534,15 @@ if(!name||!username||!password){
 alert('Complete all account fields.');
 return;
 }
-
 if(password.length<4){
 alert('Password must be at least 4 characters.');
 return;
 }
-
 if(!roles.includes(role)){
 alert('You cannot create that role.');
 return;
 }
-
-if(db.users.some(u=>
-u.username.toLowerCase()===username.toLowerCase()
-)){
+if(db.users.some(u=>u.username.toLowerCase()===username.toLowerCase())){
 alert('Username already exists.');
 return;
 }
@@ -608,7 +570,6 @@ alert(role+' demo account created.');
 }
 
 function registerFromReferral(){
-
 const name=document.getElementById('regName').value.trim();
 const username=document.getElementById('regUsername').value.trim();
 const password=document.getElementById('regPassword').value;
@@ -621,21 +582,16 @@ if(!name||!username||!password){
 alert('Complete all registration fields.');
 return;
 }
-
 if(password.length<4){
 alert('Password must be at least 4 characters.');
 return;
 }
-
-if(db.users.some(u=>
-u.username.toLowerCase()===username.toLowerCase()
-)){
+if(db.users.some(u=>u.username.toLowerCase()===username.toLowerCase())){
 alert('Username already exists.');
 return;
 }
 
 let parent=null;
-
 if(code){
 parent=findByCode(code);
 if(!parent){
@@ -644,11 +600,7 @@ return;
 }
 }
 
-let role='Player';
-
-if(requestedRole){
-role=requestedRole;
-}
+let role=requestedRole||'Player';
 
 if(!ROLE_ORDER.includes(role)||role==='Admin'){
 alert('Invalid registration role.');
@@ -656,7 +608,11 @@ return;
 }
 
 if(role==='Player'){
-if(parent&&!allowedReferralRoles(parent.role).includes('Player')){
+if(!parent){
+alert('A valid Player referral link is required.');
+return;
+}
+if(!allowedReferralRoles(parent.role).includes('Player')){
 alert('This account cannot issue a Player referral link.');
 return;
 }
@@ -679,7 +635,7 @@ name,
 username,
 passwordHash:hashPassword(password),
 role,
-parentId:parent?parent.id:null,
+parentId:parent.id,
 referralCode:makeCode(),
 active:automatic,
 status:automatic?'Approved':'Pending'
@@ -696,18 +652,16 @@ alert('Player account automatically approved! You may now log in.');
 }else{
 alert('Registration successful! Waiting for approval from the owner of the referral link.');
 }
-
 showLogin();
 }
 
 function makeReferralURL(role){
-return location.href.split('?')[0]
-+'?ref='+encodeURIComponent(current.referralCode)
-+'&join='+encodeURIComponent(role);
+return location.href.split('?')[0]+
+'?ref='+encodeURIComponent(current.referralCode)+
+'&join='+encodeURIComponent(role);
 }
 
 function copyReferral(role){
-
 const link=makeReferralURL(role);
 
 if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -720,71 +674,53 @@ prompt('Copy this link:',link);
 }
 
 function approveAccount(id){
-
 const u=db.users.find(x=>x.id===id);
-
 if(!u||u.parentId!==current.id||u.status!=='Pending'){
 alert('Not authorized.');
 return;
 }
-
 u.active=true;
 u.status='Approved';
-
 save();
 refresh();
-
 alert(u.role+' account approved successfully!');
 }
 
 function rejectAccount(id){
-
 const u=db.users.find(x=>x.id===id);
-
 if(!u||u.parentId!==current.id||u.status!=='Pending'){
 alert('Not authorized.');
 return;
 }
-
 if(!confirm('Reject this registration?'))return;
 
 db.users=db.users.filter(x=>x.id!==id);
-
 save();
 refresh();
-
 alert('Registration rejected.');
 }
 
 function toggleAccount(id){
-
 const u=db.users.find(x=>x.id===id);
-
 if(!u||u.parentId!==current.id)return;
-
 if(u.status==='Pending'){
 alert('Approve or reject this registration first.');
 return;
 }
-
 u.active=!u.active;
 u.status=u.active?'Approved':'Disabled';
-
 save();
 refresh();
 }
 
 function deleteAccount(id){
-
 const u=db.users.find(x=>x.id===id);
-
 if(!u||u.parentId!==current.id)return;
 
 if(descendants(id).length){
 alert('This account has accounts under it. Disable it instead.');
 return;
 }
-
 if(confirm('Delete this demo account?')){
 db.users=db.users.filter(x=>x.id!==id);
 save();
@@ -793,13 +729,12 @@ refresh();
 }
 
 function refresh(){
-
 if(!current)return;
 
 const kids=childrenOf(current.id);
 const under=descendants(current.id);
 const ownEntries=db.entries.filter(e=>e.userId===current.id);
 
-const kids=childrenOf(current.id);
-const under=descendants(current.id);
-const ownEntries=db.entries.filter(e=>e.userId===current.id);
+document.getElementById('childCount').textContent=kids.length;
+document.getElementById('playerCount').textContent=
+under.filter(u=>u.role==

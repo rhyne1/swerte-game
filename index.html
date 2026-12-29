@@ -84,6 +84,17 @@ function save(){localStorage.setItem(KEY,JSON.stringify(db))}function hashPasswo
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function makeCode(){return'SG'+Math.random().toString(36).slice(2,8).toUpperCase()}function findByCode(code){return db.users.find(u=>u.referralCode===String(code||'').trim().toUpperCase()&&u.active)}
 function initialize(){if(!db.users.length){db.users.push({id:'admin-root',name:'Administrator',username:'admin',passwordHash:hashPassword('1234'),role:'Admin',parentId:null,referralCode:'ADMINROOT',active:true});save()}const code=new URLSearchParams(location.search).get('ref');if(code)document.getElementById('regCode').value=code}
 function loginUser(){const u=document.getElementById('username').value.trim().toLowerCase(),p=hashPassword(document.getElementById('password').value),found=db.users.find(x=>x.username.toLowerCase()===u&&x.passwordHash===p&&x.active);if(!found){document.getElementById('loginError').textContent='Incorrect login or inactive account.';return}current=found;document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';setupRole();refresh();showPage('overview')}
+  
+function showRegister(){
+document.getElementById('login').style.display='none';
+document.getElementById('register').style.display='block';
+}
+
+function showLogin(){
+document.getElementById('register').style.display='none';
+document.getElementById('login').style.display='block';
+}
+  
 function logout(){current=null;document.getElementById('app').style.display='none';document.getElementById('login').style.display='block';document.getElementById('password').value=''}function childrenOf(id){return db.users.filter(u=>u.parentId===id)}function descendants(id){let out=[];for(const c of childrenOf(id))out.push(c,...descendants(c.id));return out}
 function allowedRoles(){if(current.role==='Admin')return['General Coordinator'];if(current.role==='General Coordinator')return['Coordinator'];if(current.role==='Coordinator')return['Agent'];if(current.role==='Agent')return['Player'];return[]}
 function setupRole(){document.getElementById('headerUser').textContent=current.name+' · '+current.role;document.getElementById('dashboardTitle').textContent=current.role+' Dashboard';document.getElementById('accountsTitle').textContent=current.role==='Admin'?'General Coordinators':'My '+(allowedRoles()[0]||'Accounts');document.getElementById('createTitle').textContent=allowedRoles().length?'Create '+allowedRoles()[0]:'Account Management';const sel=document.getElementById('newRole');sel.innerHTML=allowedRoles().map(r=>`<option>${esc(r)}</option>`).join('');document.getElementById('createHelp').textContent=allowedRoles().length?'You can create only the next level in the account hierarchy.':'No account creation permission for this role.';['newName','newUsername','newPassword'].forEach(id=>document.getElementById(id).disabled=!allowedRoles().length);document.querySelector('#accounts .card button').disabled=!allowedRoles().length;document.getElementById('postResultCard').style.display=current.role==='Admin'?'block':'none';document.getElementById('profileName').textContent=current.name;document.getElementById('profileUsername').textContent=current.username;document.getElementById('profileRole').textContent=current.role;document.getElementById('profileCode').textContent=current.referralCode||'—'}

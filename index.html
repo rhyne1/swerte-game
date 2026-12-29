@@ -740,4 +740,20 @@ document.getElementById('playerCount').textContent=
 under.filter(u=>u.role=='Player'&&u.active).length;
 
 document.getElementById('entryCount').textContent=ownEntries.length;
-document.getElementById('referralCount').textContent=kids.length;
+document.getElementById('referralCount').textContent=kids.length;document.getElementById('myAccounts').innerHTML=kids.map(u=>`
+<div class="account-item">
+<strong>${u.name}</strong>
+<p>Username: ${u.username}</p>
+<p>Role: ${u.role}</p>
+<p>Status: ${u.active?'Active':'Disabled'}</p>
+</div>
+`).join('');
+
+renderPendingList();
+renderResults();
+}
+
+initialize();
+</script>
+</body>
+</html>

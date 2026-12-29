@@ -11,21 +11,46 @@
 </head>
 <body>
 
-<section id="auth">
-<div class="card">
-<h2 style="text-align:center">LOGIN</h2>
+
+<section id="login">
+<div class="login">
+<h2>🍀 SWERTE GAME</h2>
+<h3>LOGIN</h3>
 
 <label>Username</label>
-<input id="loginUser" autocomplete="username" placeholder="Ilagay ang username">
+<input id="username" autocomplete="username" placeholder="Ilagay ang username">
 
 <label>Password</label>
-<input id="loginPass" type="password" autocomplete="current-password" placeholder="Ilagay ang password">
+<input id="password" type="password" autocomplete="current-password" placeholder="Ilagay ang password">
 
-<button onclick="login()">LOGIN</button>
-<button onclick="showRegister()">REGISTER</button>
+<p id="loginError" style="color:#f87171"></p>
 
+<button class="full" onclick="loginUser()">LOGIN</button>
+<button class="full secondary" onclick="showRegister()">REGISTER</button>
 </div>
 </section>
+
+<section id="register" style="display:none">
+<div class="login">
+<h2>CREATE ACCOUNT</h2>
+
+<label>Full Name</label>
+<input id="regName" placeholder="Full Name">
+
+<label>Username</label>
+<input id="regUsername" placeholder="Username">
+
+<label>Password</label>
+<input id="regPassword" type="password" placeholder="Password">
+
+<label>Referral Code (Optional)</label>
+<input id="regCode" placeholder="Referral Code">
+
+<button class="full" onclick="registerFromReferral()">REGISTER NOW</button>
+<button class="full secondary" onclick="showLogin()">BACK TO LOGIN</button>
+</div>
+</section>
+
   
 <div id="app">
 <header><div><h2>🍀 SWERTE GAME</h2><span id="headerUser" class="small"></span></div><button class="danger" onclick="logout()">LOGOUT</button></header>

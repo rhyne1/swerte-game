@@ -737,4 +737,7 @@ const ownEntries=db.entries.filter(e=>e.userId===current.id);
 
 document.getElementById('childCount').textContent=kids.length;
 document.getElementById('playerCount').textContent=
-under.filter(u=>u.role==
+under.filter(u=>u.role=='Player'&&u.active).length;
+
+document.getElementById('entryCount').textContent=ownEntries.length;
+document.getElementById('referralCount').textContent=kids.length;

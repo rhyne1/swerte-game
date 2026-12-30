@@ -780,26 +780,46 @@ u.parentId===current.id &&
 u.status==='Pending'
 );
 
+table.innerHTML='';
+
 if(pending.length===0){
-table.innerHTML='<tr><td colspan="5">No pending registrations.</td></tr>';
+table.innerHTML=
+'<tr><td colspan="5">No pending registrations.</td></tr>';
 return;
 }
 
-table.innerHTML=pending.map(u=>`
-<tr>
-<td>${u.name}</td>
-<td>${u.username}</td>
-<td>${u.role}</td>
-<td>${u.status}</td>
-<td>
-<button type="button" style="background:#15803d;color:white;padding:12px;border-radius:7px"
-onclick="approveAccount('${u.id}')">
-APPROVE
-</button>
-</td>
-</tr>
-`).join('');
-}
+pending.forEach(u=>{
+const tr=document.createElement('tr');
+
+const values=[
+u.name,
+u.username,
+u.role,
+u.status
+];
+
+values.forEach(value=>{
+const td=document.createElement('td');
+td.textContent=value||'';
+tr.appendChild(td);
+});
+
+const action=document.createElement('td');
+const btn=document.createElement('button');
+
+btn.type='button';
+btn.textContent='APPROVE';
+btn.style.background='#15803d';
+
+btn.onclick=function(){
+approveAccount(u.id);
+};
+
+action.appendChild(btn);
+tr.appendChild(action);
+table.appendChild(tr);
+});
+  }
 initialize();
 </script>
 </body>

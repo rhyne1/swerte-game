@@ -666,17 +666,19 @@ prompt('Copy this link:',link);
 
 function approveAccount(id){
 const u=db.users.find(x=>x.id===id);
+
 if(!u||u.parentId!==current.id||u.status!=='Pending'){
 alert('Not authorized.');
 return;
 }
+
 u.active=true;
 u.status='Approved';
 save();
 refresh();
+
 alert(u.role+' account approved successfully!');
 }
-
 function rejectAccount(id){
 const u=db.users.find(x=>x.id===id);
 if(!u||u.parentId!==current.id||u.status!=='Pending'){

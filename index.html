@@ -499,6 +499,27 @@ function openGame(game){
 
   document.getElementById('practice').classList.add('active');
 }
+function renderNumberButtons(){
+  const container = document.getElementById('numberButtons');
+  container.innerHTML = '';
+
+  for(let i = 0; i <= 9; i++){
+    const btn = document.createElement('button');
+    btn.textContent = i;
+    btn.type = 'button';
+
+    btn.onclick = function(){
+      if(digits.length < requiredDigits){
+        digits.push(String(i));
+
+        document.getElementById('numberDisplay').textContent =
+          digits.join('') + '_'.repeat(requiredDigits - digits.length);
+      }
+    };
+
+    container.appendChild(btn);
+  }
+}
 function showLogin(){
 document.getElementById('register').style.display='none';
 document.getElementById('login').style.display='block';

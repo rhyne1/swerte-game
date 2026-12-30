@@ -532,6 +532,53 @@ function renderNumberButtons(){
     container.appendChild(btn);
   }
 }
+let practiceEntries = [];
+
+function addPracticeEntry(){
+  if(digits.length !== requiredDigits){
+    alert('Please complete your numbers first.');
+    return;
+  }
+
+  practiceEntries.push({
+    game: currentGame,
+    number: digits.join('')
+  });
+
+  renderPracticeEntries();
+
+  digits = [];
+
+  document.getElementById('numberDisplay').textContent =
+    '_'.repeat(requiredDigits);
+}
+
+function renderPracticeEntries(){
+  const box = document.getElementById('practiceEntries');
+  box.innerHTML = '';
+
+  practiceEntries.forEach((entry,index)=>{
+    const row = document.createElement('div');
+    row.className = 'card';
+    row.textContent =
+      (index + 1) + '. ' + entry.game + ' - ' + entry.number;
+
+    box.appendChild(row);
+  });
+}
+
+function submitPracticeEntries(){
+  if(practiceEntries.length === 0){
+    alert('No practice entries yet.');
+    return;
+  }
+
+  alert('Successfully submitted ' +
+    practiceEntries.length + ' practice entries!');
+
+  practiceEntries = [];
+  renderPracticeEntries();
+}
 function showLogin(){
 document.getElementById('register').style.display='none';
 document.getElementById('login').style.display='block';

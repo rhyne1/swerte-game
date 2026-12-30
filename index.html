@@ -546,9 +546,19 @@ function addPracticeEntry(){
     return;
   }
 
+  const points = Number(
+    document.getElementById('demoPoints').value
+  );
+
+  if(!Number.isFinite(points) || points <= 0){
+    alert('Please enter valid demo points.');
+    return;
+  }
+
   practiceEntries.push({
     game: currentGame,
-    number: digits.join('')
+    number: digits.join(''),
+    points: points
   });
 
   renderPracticeEntries();
@@ -557,6 +567,8 @@ function addPracticeEntry(){
 
   document.getElementById('numberDisplay').textContent =
     '_'.repeat(requiredDigits);
+
+  document.getElementById('demoPoints').value = '';
 }
 
 function renderPracticeEntries(){

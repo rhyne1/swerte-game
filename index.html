@@ -472,7 +472,33 @@ function showRegister(){
 document.getElementById('login').style.display='none';
 document.getElementById('register').style.display='block';
 }
+function openGame(game){
+  currentGame = game;
 
+  if(game === 'Lasto') requiredDigits = 2;
+  else if(game === 'Swertres') requiredDigits = 3;
+  else if(game === '4D') requiredDigits = 4;
+  else if(game === 'EZ2') requiredDigits = 2;
+  else if(game === 'Pick Three') requiredDigits = 3;
+
+  digits = [];
+
+  document.getElementById('practiceTitle').textContent = game;
+  document.getElementById('digitCount').textContent =
+    'Select ' + requiredDigits + ' numbers';
+
+  document.getElementById('numberDisplay').textContent =
+    '_'.repeat(requiredDigits);
+
+  document.getElementById('login').style.display = 'none';
+  document.getElementById('register').style.display = 'none';
+
+  document.querySelectorAll('.page').forEach(p =>
+    p.classList.remove('active')
+  );
+
+  document.getElementById('practice').classList.add('active');
+}
 function showLogin(){
 document.getElementById('register').style.display='none';
 document.getElementById('login').style.display='block';

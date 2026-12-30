@@ -709,18 +709,26 @@ if(!current)return;
 
 const kids=childrenOf(current.id);
 const under=descendants(current.id);
-const ownEntries=db.entries.filter(e=>e.userId===current.id);
+
+const ownEntries=db.entries.filter(
+e=>e.userId===current.id
+);
 
 document.getElementById('childCount').textContent=kids.length;
-document.getElementById('playerCount').textContent=
-under.filter(u=>u.role=='Player'&&u.active).length;
 
-document.getElementById('entryCount').textContent=ownEntries.length;
-document.getElementById('referralCount').textContent=kids.length;
+document.getElementById('playerCount').textContent=
+under.filter(u=>u.role==='Player'&&u.active).length;
+
+document.getElementById('entryCount').textContent=
+ownEntries.length;
+
+document.getElementById('referralCount').textContent=
+kids.length;
 
 const refBox=document.getElementById('referralLinks');
 
 if(refBox){
+
 let roles=[];
 
 if(current.role==='Admin'){
@@ -736,24 +744,40 @@ roles=['Player'];
 refBox.innerHTML=roles.map(role=>`
 <div class="account-item">
 <strong>${role}</strong>
-<p><input type="text" readonly value="${makeReferralURL(role)}" style="width:100%"></p>
-<button onclick="copyReferral('${role}')">Copy ${role} Link</button>
+<p>
+<input type="text" readonly
+value="${esc(makeReferralURL(role))}"
+style="width:100%">
+</p>
+<button onclick="copyReferral('${role}')">
+Copy ${role} Link
+</button>
 </div>
 `).join('');
 }
 
-document.getElementById('myAccounts').innerHTML=kids.map(u=>`
-<div class="account-item">
-<strong>${u.name}</strong>
-<p>Username: ${u.username}</p>
-<p>Role: ${u.role}</p>
-<p>Status: ${u.active?'Active':'Disabled'}</p>
-</div>
+const accountTable=document.getElementById('accountTable');
+
+if(accountTable){
+
+accountTable.innerHTML=kids.map(u=>`
+<tr>
+<td>${esc(u.name)}</td>
+<td>${esc(u.username)}</td>
+<td>${esc(u.role)}</td>
+<td>${esc(u.status||'Approved')}</td>
+<td>
+<button onclick="toggleAccount('${u.id}')">
+Enable/Disable
+</button>
+</td>
+</tr>
 `).join('');
+}
 
 renderPendingList();
 renderResults();
-}
+  }
 function renderPendingList(){
 const table=document.getElementById('pendingTable');
 if(!table)return;

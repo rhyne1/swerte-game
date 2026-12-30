@@ -578,8 +578,11 @@ function renderPracticeEntries(){
   practiceEntries.forEach((entry,index)=>{
     const row = document.createElement('div');
     row.className = 'card';
+
     row.textContent =
-      (index + 1) + '. ' + entry.game + ' - ' + entry.number;
+      (index + 1) + '. ' +
+      entry.number + ' - ' +
+      entry.points + ' Demo Points';
 
     box.appendChild(row);
   });

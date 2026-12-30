@@ -577,12 +577,26 @@ function renderPracticeEntries(){
 
   practiceEntries.forEach((entry,index)=>{
     const row = document.createElement('div');
-    row.className = 'card';
 
-    row.textContent =
-      (index + 1) + '. ' +
-      entry.number + ' - ' +
-      entry.points + ' Demo Points';
+    row.style.display = 'grid';
+    row.style.gridTemplateColumns = '35px 1fr 65px';
+    row.style.alignItems = 'center';
+    row.style.padding = '8px';
+    row.style.marginBottom = '4px';
+    row.style.borderBottom = '1px solid #334155';
+
+    const number = document.createElement('span');
+    number.textContent = (index + 1) + '.';
+
+    const combination = document.createElement('span');
+    combination.textContent = entry.number;
+
+    const points = document.createElement('span');
+    points.textContent = entry.points;
+
+    row.appendChild(number);
+    row.appendChild(combination);
+    row.appendChild(points);
 
     box.appendChild(row);
   });

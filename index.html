@@ -771,7 +771,32 @@ document.getElementById('myAccounts').innerHTML=kids.map(u=>`
 renderPendingList();
 renderResults();
 }
+function renderPendingList(){
+const table=document.getElementById('pendingTable');
+if(!table)return;
 
+const pending=db.users.filter(u=>
+u.parentId===current.id &&
+u.status==='Pending'
+);
+
+if(pending.length===0){
+table.innerHTML='<tr><td colspan="5">No pending registrations.</td></tr>';
+return;
+}
+
+table.innerHTML=pending.map(u=>`
+<tr>
+<td>${u.name}</td>
+<td>${u.username}</td>
+<td>${u.role}</td>
+<td>${u.status}</td>
+<td>
+<button onclick="approveAccount('${u.id}')">Approve</button>
+</td>
+</tr>
+`).join('');
+}
 initialize();
 </script>
 </body>

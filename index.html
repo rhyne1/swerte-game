@@ -245,7 +245,42 @@ header h2{font-size:17px}
 </div>
 </section>
 
+
+</section>
+
+<section id="practice" class="page">
+<h2 id="practiceTitle">Number Puzzle</h2>
+
+<div class="card">
+  <h3>Practice Number</h3>
+  <p id="digitCount">Select your numbers</p>
+
+  <div id="numberDisplay"
+       style="font-size:32px;text-align:center;padding:20px;font-weight:bold;letter-spacing:8px">
+    ____
+  </div>
+
+  <div class="cards" id="numberButtons">
+  </div>
+
+  <button class="full" onclick="clearPractice()">
+    CLEAR
+  </button>
+
+  <button class="full" onclick="resetPractice()">
+    RESET
+  </button>
+
+  <button class="full" onclick="showPage('games')">
+    BACK TO GAMES
+  </button>
+
+  <p class="small">Practice only. No money or betting.</p>
+</div>
+</section>
+
 <section id="myentries" class="page">
+
 <h2>My Practice Entries</h2>
 <div class="card">
 <div class="table-wrap">
@@ -298,7 +333,6 @@ header h2{font-size:17px}
 
 <script>
 const KEY='swerteDemoReferralV2';
-
 const ROLE_ORDER=[
 'Admin',
 'General Coordinator',

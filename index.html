@@ -465,33 +465,15 @@ return out;
 }
 
 function setupRole(){
+
 document.getElementById('headerUser').textContent=
 current.name+' · '+current.role;
 
 document.getElementById('dashboardTitle').textContent=
 current.role+' Dashboard';
 
-document.getElementById('accountsTitle').textContent='My Accounts';
-
-document.getElementById('createTitle').textContent=
-allowedRoles().length?'Create '+allowedRoles()[0]:'Account Management';
-
-const sel=document.getElementById('newRole');
-sel.innerHTML=allowedRoles().map(r=>
-`<option value="${esc(r)}">${esc(r)}</option>`
-).join('');
-
-document.getElementById('createHelp').textContent=
-allowedRoles().length?
-'You can create only the next level in the account hierarchy.':
-'No account creation permission for this role.';
-
-['newName','newUsername','newPassword'].forEach(id=>{
-document.getElementById(id).disabled=!allowedRoles().length;
-});
-
-document.querySelector('#accounts .card button').disabled=
-!allowedRoles().length;
+document.getElementById('accountsTitle').textContent=
+'My Accounts';
 
 document.getElementById('postResultCard').style.display=
 current.role==='Admin'?'block':'none';
@@ -500,6 +482,7 @@ document.getElementById('profileName').textContent=current.name;
 document.getElementById('profileUsername').textContent=current.username;
 document.getElementById('profileRole').textContent=current.role;
 document.getElementById('profileCode').textContent=current.referralCode||'—';
+
 document.getElementById('profileStatus').textContent=
 current.status||'Approved';
 }

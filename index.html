@@ -704,6 +704,7 @@ refresh();
 }
 }
 
+
 function refresh(){
 if(!current)return;
 
@@ -728,6 +729,13 @@ kids.length;
 const refBox=document.getElementById('referralLinks');
 
 if(refBox){
+
+if(current.role==='Player'){
+refBox.innerHTML='';
+refBox.style.display='none';
+}else{
+
+refBox.style.display='block';
 
 let roles=[];
 
@@ -755,6 +763,7 @@ Copy ${role} Link
 </div>
 `).join('');
 }
+}
 
 const accountTable=document.getElementById('accountTable');
 
@@ -777,7 +786,8 @@ Enable/Disable
 
 renderPendingList();
 renderResults();
-  }
+}
+
 function renderPendingList(){
 const table=document.getElementById('pendingTable');
 if(!table)return;

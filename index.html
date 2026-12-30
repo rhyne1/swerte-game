@@ -792,7 +792,10 @@ table.innerHTML=pending.map(u=>`
 <td>${u.role}</td>
 <td>${u.status}</td>
 <td>
-<button onclick="approveAccount('${u.id}')">Approve</button>
+<button type="button" style="background:#15803d;color:white;padding:12px;border-radius:7px"
+onclick="approveAccount('${u.id}')">
+APPROVE
+</button>
 </td>
 </tr>
 `).join('');

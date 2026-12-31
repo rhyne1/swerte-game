@@ -415,7 +415,20 @@ demoGames=saved;
 console.log('Schedule loading error');
 }
 }
+function getDemoStatus(game){
+const now=new Date();
 
+const currentTime=
+String(now.getHours()).padStart(2,'0')+':'+
+String(now.getMinutes()).padStart(2,'0');
+
+if(currentTime>=game.open &&
+currentTime<game.close){
+return 'OPEN';
+}
+
+return 'CLOSED';
+}
 
 function loadDB(){
 try{

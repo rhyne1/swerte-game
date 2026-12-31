@@ -473,6 +473,33 @@ SAVE DEMO SCHEDULE
 </button>
 `;
 }
+function saveAdminSchedule(){
+if(!current || current.role!=='Admin'){
+alert('Admin only!');
+return;
+}
+
+for(let i=0;i<demoGames.length;i++){
+const open=document.getElementById('demoOpen'+i).value;
+const close=document.getElementById('demoClose'+i).value;
+
+if(!open || !close || open>=close){
+alert('Please check opening and closing time for '+demoGames[i].name);
+return;
+}
+}
+
+demoGames.forEach((game,i)=>{
+game.open=document.getElementById('demoOpen'+i).value;
+game.close=document.getElementById('demoClose'+i).value;
+});
+
+saveDemoSchedule();
+renderDemoSchedule();
+renderAdminScheduleForm();
+
+alert('Demo schedule saved!');
+}
 function loadDB(){
 try{
 const d=JSON.parse(localStorage.getItem(KEY));

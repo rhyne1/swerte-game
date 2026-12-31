@@ -107,32 +107,57 @@ header h2{font-size:17px}
 
 <main>
 
+
 <section id="overview" class="page active">
 <h2 id="dashboardTitle">Dashboard</h2>
+
 <div class="cards">
 <div class="card">
 <h3>My Direct Accounts</h3>
 <div class="value" id="childCount">0</div>
 </div>
+
 <div class="card">
 <h3>Players Under Me</h3>
 <div class="value" id="playerCount">0</div>
 </div>
+
 <div class="card">
 <h3>My Practice Entries</h3>
 <div class="value" id="entryCount">0</div>
 </div>
+
 <div class="card">
 <h3>My Direct Referrals</h3>
 <div class="value" id="referralCount">0</div>
 </div>
 </div>
+
 <div class="card">
 <h3>Welcome!</h3>
 <p id="welcomeText"></p>
-<p class="notice">Practice-only number puzzles. No betting or real-money activity.</p>
+<p class="notice">
+Practice-only number puzzles. No betting or real-money activity.
+</p>
 </div>
+
+<div class="card">
+<h3>🎮 Demo Game Schedule</h3>
+<p>Game opening and closing schedule</p>
+
+<div id="demoScheduleList">
+Loading schedule...
+</div>
+
+<div id="adminScheduleSettings" style="display:none">
+<hr>
+<h3>Admin Schedule Settings</h3>
+<div id="adminScheduleForm"></div>
+</div>
+</div>
+
 </section>
+
 
 <section id="accounts" class="page">
 <h2 id="accountsTitle">My Accounts</h2>

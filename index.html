@@ -486,6 +486,7 @@ u.referralCode===String(code||'').trim().toUpperCase()
 }
 
 function initialize(){
+loadDemoSchedule();
 if(!db.users.length){
 db.users.push({
 id:'admin-root',

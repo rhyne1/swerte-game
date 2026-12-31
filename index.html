@@ -429,6 +429,26 @@ return 'OPEN';
 
 return 'CLOSED';
 }
+function renderDemoSchedule(){
+const box=document.getElementById('demoScheduleList');
+
+if(!box)return;
+
+box.innerHTML='';
+
+demoGames.forEach(game=>{
+const status=getDemoStatus(game);
+
+box.innerHTML+=`
+<div class="card">
+<h3>${game.name}</h3>
+<p>Opening: ${game.open}</p>
+<p>Closing: ${game.close}</p>
+<strong>${status}</strong>
+</div>
+`;
+});
+}
 
 function loadDB(){
 try{

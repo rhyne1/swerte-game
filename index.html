@@ -396,6 +396,26 @@ let demoGames=[
  {name:'EZ2',open:'16:00',close:'18:00'},
  {name:'Pick Three',open:'19:00',close:'21:00'}
 ];
+  function saveDemoSchedule(){
+localStorage.setItem(
+'swerteDemoSchedule',
+JSON.stringify(demoGames)
+);
+}
+
+function loadDemoSchedule(){
+try{
+const saved=JSON.parse(
+localStorage.getItem('swerteDemoSchedule')
+);
+if(Array.isArray(saved)){
+demoGames=saved;
+}
+}catch(e){
+console.log('Schedule loading error');
+}
+}
+
 
 function loadDB(){
 try{

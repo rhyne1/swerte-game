@@ -737,6 +737,48 @@ function renderPracticeEntries(){
     box.appendChild(row);
   });
 }
+function saveAllPractice(){
+
+if(!current){
+alert('Please login first.');
+return;
+}
+
+if(practiceEntries.length===0){
+alert('No practice entries to save.');
+return;
+}
+
+// Check closing time
+const game=demoGames.find(
+g=>g.name===currentGame
+);
+
+if(!game || getDemoStatus(game)!=='OPEN'){
+alert('Demo game is CLOSED. Entries cannot be saved.');
+return;
+}
+
+// Save entries
+practiceEntries.forEach(entry=>{
+db.entries.push({
+id:'entry-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),
+userId:current.id,
+game:entry.game,
+number:entry.number,
+points:entry.points,
+date:new Date().toISOString()
+});
+});
+
+save();
+
+practiceEntries=[];
+renderPracticeEntries();
+refresh();
+
+alert('All practice entries saved successfully!');
+}
 
 function submitPracticeEntries(){
   if(practiceEntries.length === 0){

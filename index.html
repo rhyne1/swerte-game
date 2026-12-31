@@ -747,6 +747,8 @@ document.getElementById('profileCode').textContent=current.referralCode||'—';
 document.getElementById('profileStatus').textContent=
 current.status||'Approved';document.getElementById('referralNav').style.display=
 current.role==='Player'?'none':'block';
+document.getElementById('adminScheduleSettings').style.display=
+current.role==='Admin'?'block':'none';
 }
 
 function showPage(id){

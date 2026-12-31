@@ -780,18 +780,7 @@ refresh();
 alert('All practice entries saved successfully!');
 }
 
-function submitPracticeEntries(){
-  if(practiceEntries.length === 0){
-    alert('No practice entries yet.');
-    return;
-  }
 
-  alert('Successfully submitted ' +
-    practiceEntries.length + ' practice entries!');
-
-  practiceEntries = [];
-  renderPracticeEntries();
-}
 function showLogin(){
 document.getElementById('register').style.display='none';
 document.getElementById('login').style.display='block';

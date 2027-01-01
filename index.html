@@ -440,8 +440,8 @@ function loadDemoSchedule(){
       localStorage.getItem('swerteDemoSchedule')
     );
 
-    if(Array.isArray(saved)){
-      demoGames=saved;
+    if(saved && saved.open && saved.close){
+      demoSchedule=saved;
     }
   }catch(e){
     console.log('Schedule loading error');

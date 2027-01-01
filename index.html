@@ -450,19 +450,19 @@ function loadDemoSchedule(){
     console.log('Schedule loading error');
   }
 }
-function getDemoStatus(game){
-const now=new Date();
+function getDemoStatus(){
+  const now=new Date();
 
-const currentTime=
-String(now.getHours()).padStart(2,'0')+':'+
-String(now.getMinutes()).padStart(2,'0');
+  const currentTime=
+    String(now.getHours()).padStart(2,'0')+':'+
+    String(now.getMinutes()).padStart(2,'0');
 
-if(currentTime>=game.open &&
-currentTime<game.close){
-return 'OPEN';
-}
+  if(currentTime>=demoSchedule.open &&
+     currentTime<demoSchedule.close){
+    return 'OPEN';
+  }
 
-return 'CLOSED';
+  return 'CLOSED';
 }
 function renderDemoSchedule(){
 function renderDemoSchedule(){

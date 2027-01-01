@@ -431,11 +431,11 @@ let demoGames = [
 ];
 
   function saveDemoSchedule(){
-localStorage.setItem(
-'swerteDemoSchedule',
-JSON.stringify(demoGames)
-);
-}
+  localStorage.setItem(
+    'swerteDemoSchedule',
+    JSON.stringify(demoSchedule)
+  );
+  }
 
 function loadDemoSchedule(){
 try{

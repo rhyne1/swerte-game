@@ -1080,6 +1080,13 @@ refresh();
 
 function refresh(){
 if(!current)return;
+const commissionBox =
+document.getElementById('demoCommissionBox');
+
+if(commissionBox){
+  commissionBox.style.display =
+  current.role==='Player'?'none':'block';
+}
 
 const kids=childrenOf(current.id);
 const under=descendants(current.id);

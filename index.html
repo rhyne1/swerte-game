@@ -486,17 +486,21 @@ function renderAdminScheduleForm(){
     <div class="card">
       <h3>Daily Practice Schedule</h3>
 
-      <label>Opening Time</label>
-      <input type="time" id="demoOpen"
-      value="${demoSchedule.open}">
+      <label>Practice Session 1</label>
+      <input type="time" id="session1"
+      value="${demoSchedule.session1}">
 
-      <label>Closing Time</label>
-      <input type="time" id="demoClose"
-      value="${demoSchedule.close}">
+      <label>Practice Session 2</label>
+      <input type="time" id="session2"
+      value="${demoSchedule.session2}">
+
+      <label>Practice Session 3</label>
+      <input type="time" id="session3"
+      value="${demoSchedule.session3}">
     </div>
 
     <button onclick="saveAdminSchedule()">
-      SAVE DEMO SCHEDULE
+      SAVE PRACTICE SCHEDULE
     </button>
   `;
 }

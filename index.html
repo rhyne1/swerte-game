@@ -507,16 +507,18 @@ function saveAdminSchedule(){
     return;
   }
 
-  const open=document.getElementById('demoOpen').value;
-  const close=document.getElementById('demoClose').value;
+  for(let i=0; i<demoGames.length; i++){
+    const open=document.getElementById('demoOpen'+i).value;
+    const close=document.getElementById('demoClose'+i).value;
 
-  if(!open || !close || open>=close){
-    alert('Please check the practice session time.');
-    return;
+    if(!open || !close || open>=close){
+      alert('Please check the time for '+demoGames[i].name);
+      return;
+    }
+
+    demoGames[i].open=open;
+    demoGames[i].close=close;
   }
-
-  demoSchedule.open=open;
-  demoSchedule.close=close;
 
   saveDemoSchedule();
   renderDemoSchedule();

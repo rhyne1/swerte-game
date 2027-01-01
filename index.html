@@ -510,23 +510,25 @@ function saveAdminSchedule(){
     return;
   }
 
-  const open=document.getElementById('demoOpen').value;
-  const close=document.getElementById('demoClose').value;
+  const session1=document.getElementById('session1').value;
+  const session2=document.getElementById('session2').value;
+  const session3=document.getElementById('session3').value;
 
-  if(!open || !close || open>=close){
-    alert('Please check the practice session time.');
+  if(!session1 || !session2 || !session3){
+    alert('Please complete all practice session times.');
     return;
   }
 
-  demoSchedule.open=open;
-  demoSchedule.close=close;
+  demoSchedule.session1=session1;
+  demoSchedule.session2=session2;
+  demoSchedule.session3=session3;
 
   saveDemoSchedule();
   renderDemoSchedule();
   renderAdminScheduleForm();
 
   alert('Practice schedule saved!');
-}
+    }
 function loadDB(){
 try{
 const d=JSON.parse(localStorage.getItem(KEY));

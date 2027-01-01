@@ -468,14 +468,10 @@ function renderDemoSchedule(){
 
   box.innerHTML=`
     <div class="card">
-      <h3>Practice Session Schedule</h3>
-      ${demoGames.map(game=>`
-        <div class="card">
-          <h4>${game.name}</h4>
-          <p>Opening: ${game.open || 'Not set'}</p>
-          <p>Closing: ${game.close || 'Not set'}</p>
-        </div>
-      `).join('')}
+      <h3>Daily Practice Schedule</h3>
+      <p>Opening: ${demoSchedule.open || 'Not set'}</p>
+      <p>Closing: ${demoSchedule.close || 'Not set'}</p>
+      <p>Three draws daily</p>
     </div>
   `;
 }

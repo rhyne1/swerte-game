@@ -436,15 +436,14 @@ let demoGames = [
     JSON.stringify(demoGames)
   );
   }
-
 function loadDemoSchedule(){
   try{
     const saved=JSON.parse(
       localStorage.getItem('swerteDemoSchedule')
     );
 
-    if(saved && saved.open && saved.close){
-      demoSchedule=saved;
+    if(Array.isArray(saved)){
+      demoGames=saved;
     }
   }catch(e){
     console.log('Schedule loading error');

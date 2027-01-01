@@ -854,13 +854,18 @@ current.role==='Player'?'none':'block';
 document.getElementById('adminScheduleSettings').style.display=
 current.role==='Admin'?'block':'none';renderAdminScheduleForm();
 }
-
 function showPage(id){
-document.querySelectorAll('.page').forEach(p=>
-p.classList.remove('active')
-);
-document.getElementById(id).classList.add('active');
-refresh();
+  document.querySelectorAll('.page').forEach(p=>
+    p.classList.remove('active')
+  );
+
+  document.getElementById(id).classList.add('active');
+
+  if(id==='overview'){
+    renderDemoSchedule();
+  }
+
+  refresh();
 }
 
 function addAccount(){

@@ -480,28 +480,28 @@ function renderDemoSchedule(){
   `;
 }
 function renderAdminScheduleForm(){
-const box=document.getElementById('adminScheduleForm');
-if(!box)return;
+  const box=document.getElementById('adminScheduleForm');
+  if(!box)return;
 
-if(!current || current.role!=='Admin')return;
+  if(!current || current.role!=='Admin')return;
 
-box.innerHTML=demoGames.map((game,i)=>`
-<div class="card">
-<h4>${game.name}</h4>
+  box.innerHTML=`
+    <div class="card">
+      <h3>Daily Practice Schedule</h3>
 
-<label>Opening Time</label>
-<input type="time" id="demoOpen${i}"
-value="${game.open}">
+      <label>Opening Time</label>
+      <input type="time" id="demoOpen"
+      value="${demoSchedule.open}">
 
-<label>Closing Time</label>
-<input type="time" id="demoClose${i}"
-value="${game.close}">
-</div>
-`).join('')+`
-<button onclick="saveAdminSchedule()">
-SAVE DEMO SCHEDULE
-</button>
-`;
+      <label>Closing Time</label>
+      <input type="time" id="demoClose"
+      value="${demoSchedule.close}">
+    </div>
+
+    <button onclick="saveAdminSchedule()">
+      SAVE DEMO SCHEDULE
+    </button>
+  `;
 }
 function saveAdminSchedule(){
   if(!current || current.role!=='Admin'){

@@ -441,8 +441,11 @@ function loadDemoSchedule(){
       localStorage.getItem('swerteDemoSchedule')
     );
 
-    if(saved && saved.open && saved.close){
-      demoSchedule=saved;
+    if(saved && typeof saved==='object'){
+      demoSchedule={
+        ...demoSchedule,
+        ...saved
+      };
     }
   }catch(e){
     console.log('Schedule loading error');

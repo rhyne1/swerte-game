@@ -443,8 +443,9 @@ function loadDemoSchedule(){
 
     if(saved && typeof saved==='object'){
       demoSchedule={
-        ...demoSchedule,
-        ...saved
+        session1:saved.session1 || '14:00',
+        session2:saved.session2 || '17:00',
+        session3:saved.session3 || '21:00'
       };
     }
   }catch(e){

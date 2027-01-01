@@ -508,31 +508,27 @@ SAVE DEMO SCHEDULE
 `;
 }
 function saveAdminSchedule(){
-if(!current || current.role!=='Admin'){
-alert('Admin only!');
-return;
-}
+  if(!current || current.role!=='Admin'){
+    alert('Admin only!');
+    return;
+  }
 
-for(let i=0;i<demoGames.length;i++){
-const open=document.getElementById('demoOpen'+i).value;
-const close=document.getElementById('demoClose'+i).value;
+  const open=document.getElementById('demoOpen').value;
+  const close=document.getElementById('demoClose').value;
 
-if(!open || !close || open>=close){
-alert('Please check opening and closing time for '+demoGames[i].name);
-return;
-}
-}
+  if(!open || !close || open>=close){
+    alert('Please check the practice session time.');
+    return;
+  }
 
-demoGames.forEach((game,i)=>{
-game.open=document.getElementById('demoOpen'+i).value;
-game.close=document.getElementById('demoClose'+i).value;
-});
+  demoSchedule.open=open;
+  demoSchedule.close=close;
 
-saveDemoSchedule();
-renderDemoSchedule();
-renderAdminScheduleForm();
+  saveDemoSchedule();
+  renderDemoSchedule();
+  renderAdminScheduleForm();
 
-alert('Demo schedule saved!');
+  alert('Practice schedule saved!');
 }
 function loadDB(){
 try{

@@ -417,6 +417,18 @@ let currentGame='';
 let digits=[];
 let requiredDigits=0;
 let pendingEntries=[];
+let demoSchedule = {
+  open: '08:00',
+  close: '21:00'
+};
+
+let demoGames = [
+  {name:'Lasto'},
+  {name:'Swertres'},
+  {name:'4D'},
+  {name:'EZ2'},
+  {name:'Pick Three'}
+];
 
   function saveDemoSchedule(){
 localStorage.setItem(

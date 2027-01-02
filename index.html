@@ -502,6 +502,13 @@ function renderAdminScheduleForm(){
       <label>Practice Session 3</label>
       <input type="time" id="session3"
       value="${demoSchedule.session3}">
+
+      <label>Global Closing (Minutes Before Draw)</label>
+      <input type="number" id="closingMinutes"
+      min="5" max="10"
+      value="${demoSchedule.closingMinutes}">
+
+      <p>One closing rule for all three sessions.</p>
     </div>
 
     <button onclick="saveAdminSchedule()">

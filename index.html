@@ -1263,18 +1263,57 @@ alert('Please enter the result number and date.');
 return;
 }
 
+const scoreValues={
+'Lasto':70,
+'Swertres':500,
+'4D':3500
+};
+
+const resultId='result-'+Date.now();
+
 db.results.push({
-id:'result-'+Date.now(),
+id:resultId,
 game:game,
 number:number,
 date:date
 });
 
-save();
-renderResults();
-alert('Practice result saved successfully!');
+const score=scoreValues[game]||0;
+
+if(score>0){
+
+db.entries.forEach(entry=>{
+
+if(
+entry.game===game &&
+entry.number===number &&
+!entry.scoredResultId
+){
+
+const user=db.users.find(
+u=>u.id===entry.userId
+);
+
+if(user){
+user.practiceScore=
+(user.practiceScore||0)+score;
+
+entry.scoredResultId=resultId;
+}
 
 }
+
+});
+
+}
+
+save();
+renderResults();
+refresh();
+
+alert('Practice result saved successfully!');
+
+                                 }
 function renderResults(){
 
 const box=document.getElementById('latestResults');

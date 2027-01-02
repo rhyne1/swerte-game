@@ -1237,6 +1237,34 @@ tr.appendChild(action);
 table.appendChild(tr);
 });
   }
+function addResult(){
+
+if(!current || current.role!=='Admin'){
+alert('Admin only!');
+return;
+}
+
+const game=document.getElementById('gameName').value;
+const number=document.getElementById('winningNumber').value.trim();
+const date=document.getElementById('drawDate').value;
+
+if(!number || !date){
+alert('Please enter the result number and date.');
+return;
+}
+
+db.results.push({
+id:'result-'+Date.now(),
+game:game,
+number:number,
+date:date
+});
+
+save();
+renderResults();
+alert('Practice result saved successfully!');
+
+}
 initialize();
 </script>
 </body>

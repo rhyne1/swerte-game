@@ -1265,6 +1265,25 @@ renderResults();
 alert('Practice result saved successfully!');
 
 }
+function renderResults(){
+
+const box=document.getElementById('latestResults');
+if(!box)return;
+
+if(!db.results || db.results.length===0){
+box.innerHTML='No results yet.';
+return;
+}
+
+box.innerHTML=db.results.slice().reverse().map(r=>`
+<div class="account-item">
+<strong>${esc(r.game)}</strong>
+<p>Winning Number: ${esc(r.number)}</p>
+<p>Draw Date: ${esc(r.date)}</p>
+</div>
+`).join('');
+
+}
 initialize();
 </script>
 </body>

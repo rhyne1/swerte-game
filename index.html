@@ -1106,7 +1106,10 @@ refresh();
 
 
 function refresh(){
-if(!current)return;
+if(!current)return;const scoreBox=document.getElementById('practiceScore');
+if(scoreBox){
+scoreBox.textContent=current.practiceScore||0;
+}
 const commissionBox =
 document.getElementById('demoCommissionBox');
 

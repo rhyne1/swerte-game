@@ -446,13 +446,14 @@ function loadDemoSchedule(){
       demoSchedule={
         session1:saved.session1 || '14:00',
         session2:saved.session2 || '17:00',
-        session3:saved.session3 || '21:00'
+        session3:saved.session3 || '21:00',
+        closingMinutes:saved.closingMinutes || 10
       };
     }
   }catch(e){
     console.log('Schedule loading error');
   }
-}
+      }
 function getDemoStatus(){
   const now=new Date();
 

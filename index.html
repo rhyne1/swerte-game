@@ -547,7 +547,11 @@ try{
 const d=JSON.parse(localStorage.getItem(KEY));
 if(d&&Array.isArray(d.users)){
 d.entries=Array.isArray(d.entries)?d.entries:[];
-d.results=Array.isArray(d.results)?d.results:[];
+d.results=Array.isArray(d.results)?d.results:[];d.users.forEach(u=>{
+if(typeof u.practiceScore!=='number'){
+u.practiceScore=0;
+}
+});
 return d;
 }
 }catch(e){}
